@@ -6,28 +6,33 @@ Build the most visually stunning hackathon prototype for an AI-powered Smart Cit
 ## Architecture
 - **Frontend**: React + Vite 8 (OXC) + Framer Motion + GSAP + React Leaflet + Recharts + TailwindCSS
 - **Backend**: FastAPI + MongoDB (minimal; all city data is simulated client-side)
-- **Theme System**: CSS variable–driven dark+light themes via `data-theme` attribute on `<html>`, persisted in `localStorage` (`citynetra-theme`)
+- **Theme System**: CSS-variable driven dark+light themes via `data-theme` attribute on `<html>`, persisted in `localStorage` (`citynetra-theme`). Default = Dark.
 - **Design**: Electric cyan (#00D9FF) + Deep violet (#7B61FF) + Glassmorphism. Space Grotesk + Outfit fonts. Dark mode = cyberpunk navy, Light mode = clean Apple-style white.
 
-## What's Been Implemented (v3 — May 2026)
+## What's Been Implemented
 
-### Sections (v1 + v2)
-- ✅ Navbar (now with hamburger + theme toggle)
+### Sections
+- ✅ Navbar with hamburger menu (mobile) + theme toggle
 - ✅ Hero (responsive particles, hidden stat widgets on mobile)
-- ✅ City Pulse (Leaflet map + live metrics + **rain overlay**)
+- ✅ City Pulse (Leaflet map + live metrics + rain overlay)
 - ✅ Smart Commute Predictor (responsive form)
-- ✅ Digital Twin Canvas (particle simulation + mobile layer pill row)
-- ✅ Flood & Emergency Intelligence (Leaflet + flood polygons + **rain overlay**)
+- ✅ Digital Twin Canvas — Catmull-Rom smooth curves, particle motion-blur trails, double-stroke roads, coastal ring road + Kurla zone, theme-aware bg/grid/rain
+- ✅ Flood & Emergency Intelligence (Leaflet + flood polygons + rain overlay, fully theme-aware bg)
 - ✅ Community Pulse Feed (auto-scroll + submit modal)
-- ✅ Sustainability Dashboard (animated counters + Recharts sparklines)
-- ✅ App Showcase (3 iPhone mockups, stack on mobile)
-- ✅ Footer with **live City Health Index widget** (4 metrics, 3.5s refresh) + animated grid background
+- ✅ Sustainability Dashboard (animated counters, 2x2 grid on mobile)
+- ✅ App Showcase (3 iPhone mockups, stack vertically on mobile)
+- ✅ Footer with live City Health Index widget (4 metrics, 3.5s refresh) + animated grid background
 
-### v3 New Capabilities (May 2026)
-- ✅ **Light/Dark Theme System** — Default dark, toggle in Navbar, persisted to `localStorage['citynetra-theme']`. CSS variables drive every surface, text, border, and map tile (Carto `dark_all` ↔ `light_all`).
-- ✅ **Full Responsive Refactor** — Mobile (≤768px), Tablet (≤1024px), Desktop. Hamburger menu, responsive grids, adaptive particle counts (Hero rain 120→40 on mobile), custom cursor disabled on touch devices.
-- ✅ **Animated Rain Overlay** — `<RainOverlay />` component placed over Leaflet maps, theme-aware (blue drops on dark, multiply-blended cyan on light).
-- ✅ **Footer Enhancement** — Live `<CityHealthWidget />` with 4 rotating metrics + animated grid background.
+### v3 (May 2026) — Theme + Responsive + Rain Overlay
+- ✅ Light/Dark Theme System — `localStorage['citynetra-theme']`, CSS variable system
+- ✅ Full Responsive Refactor — Mobile (≤768px), Tablet (≤1024px), Desktop. Hamburger menu, adaptive particle counts.
+- ✅ Animated Rain Overlay — Reusable `<RainOverlay />`, theme-aware blend modes
+- ✅ Footer City Health Widget — 4 rotating metrics
+
+### v4 (May 2026) — Bug Fix Patch
+- ✅ Horizontal mobile overflow eliminated (`overflow-x: clip` on html/body/section + `min-width:0` on grid children) — verified scrollWidth == clientWidth at 360, 390, 414, 768 viewports
+- ✅ Flood section light-mode gradient — replaced hardcoded `#0a0510` with theme-aware `var(--bg-deep)`
+- ✅ Digital Twin canvas visual upgrade — Catmull-Rom spline interpolation, particle trails, double-stroke roads, new coastal ring + Kurla zone, theme-aware bg/grid/rain
 
 ## User Personas
 - Hackathon judges evaluating civic tech / AI solutions
@@ -37,30 +42,21 @@ Build the most visually stunning hackathon prototype for an AI-powered Smart Cit
 ## Prioritized Backlog
 
 ### P0 — Done ✅
-- All core sections
-- Theme system + responsive + rain overlay + footer widget
+- All core sections, theme system, responsive, rain overlay, footer widget, mobile overflow + Digital Twin visualization
 
 ### P1 — Next phase candidates
-- Commute predictor alternate routes panel (3 alternate route cards under primary result)
+- Commute predictor alternate routes panel (3 alternate route cards)
 - Share/export AI prediction reports (PNG/PDF)
 - Sound/haptic feedback for emergency alerts (Web Audio API)
-- Save report as PWA (manifest + service worker)
+- Auto-replay "Demo Tour" — 60-second hands-free section spotlight reel
 
 ### P2 — Backlog
-- Real backend hook-up: connect Mumbai data to an actual MongoDB collection
-- A11y pass (aria-live for the alert feed, keyboard nav for nav links)
+- Convert to PWA (manifest + service worker)
+- Real backend hook-up (MongoDB collections, FastAPI endpoints)
+- A11y pass (aria-live, keyboard nav, focus rings)
 - Refactor Footer + CityHealthWidget into `/components/Footer.jsx`
 - Internationalisation (Hindi + Marathi locale toggle)
 
-## Theming details
-- Variables defined in `/app/frontend/src/index.css`:
-  - Surface: `--bg-page`, `--bg-deep`
-  - Text: `--c-text`, `--c-text-rgb`
-  - Brand: `--primary` (cyan, deeper in light), `--accent`, `--danger`, `--success`, `--warning`
-  - Rain: `--rain-color` (theme-aware)
-- Switch is driven by `<html data-theme="light|dark">`
-- `useTheme()` hook from `/app/frontend/src/hooks/useTheme.jsx`
-
-## Test status (May 2026)
-- Iteration 3 test report: `/app/test_reports/iteration_3.json` — **21/21 PASS**, zero console errors
-- Verified across viewports: 1920×1080, 1440×900, 1024×768, 768×600, 390×844
+## Test status
+- Iteration 4 report: `/app/test_reports/iteration_4.json` — **16/16 PASS** (zero overflow on 4 mobile viewports, Flood light gradient confirmed, Digital Twin curves verified, zero console errors)
+- Iteration 3 report: `/app/test_reports/iteration_3.json` — 21/21 PASS (Theme + Responsive + Rain Overlay + Footer Widget)
