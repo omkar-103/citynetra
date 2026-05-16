@@ -48,7 +48,7 @@ export default function FloodIntelligence() {
       id="flood-intel"
       data-testid="flood-intelligence-section"
       className="rsp-section"
-      style={{ background: 'linear-gradient(180deg, var(--bg-page) 0%, #0a0510 100%)', padding: '100px 24px' }}
+      style={{ background: 'linear-gradient(180deg, var(--bg-page) 0%, var(--bg-deep) 100%)', padding: '100px 24px' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <motion.div

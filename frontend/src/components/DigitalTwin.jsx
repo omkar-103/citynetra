@@ -1,43 +1,61 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Layers, Activity, Car, Users, Droplets } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
 
 const W = 960;
 const H = 560;
 
+// Realistic Mumbai arterial road approximations with multiple control
+// points so a Catmull-Rom spline produces natural curves.
 const ROAD_PATHS = {
-  weh: [{ x: 0.35, y: 0.05 }, { x: 0.35, y: 0.5 }, { x: 0.33, y: 0.95 }],
-  eeh: [{ x: 0.65, y: 0.05 }, { x: 0.67, y: 0.5 }, { x: 0.65, y: 0.95 }],
-  lbs: [{ x: 0.1, y: 0.35 }, { x: 0.45, y: 0.40 }, { x: 0.78, y: 0.35 }],
-  sealink: [{ x: 0.18, y: 0.72 }, { x: 0.27, y: 0.65 }, { x: 0.38, y: 0.60 }],
-  jvlr: [{ x: 0.12, y: 0.25 }, { x: 0.42, y: 0.27 }, { x: 0.72, y: 0.26 }],
-  nm: [{ x: 0.75, y: 0.50 }, { x: 0.85, y: 0.60 }, { x: 0.92, y: 0.75 }],
+  weh:     [{ x: 0.34, y: 0.04 }, { x: 0.36, y: 0.22 }, { x: 0.40, y: 0.36 }, { x: 0.46, y: 0.42 }, { x: 0.42, y: 0.58 }, { x: 0.36, y: 0.74 }, { x: 0.33, y: 0.95 }],
+  eeh:     [{ x: 0.66, y: 0.04 }, { x: 0.67, y: 0.22 }, { x: 0.68, y: 0.38 }, { x: 0.66, y: 0.54 }, { x: 0.64, y: 0.72 }, { x: 0.62, y: 0.95 }],
+  lbs:     [{ x: 0.10, y: 0.36 }, { x: 0.24, y: 0.39 }, { x: 0.42, y: 0.40 }, { x: 0.58, y: 0.39 }, { x: 0.70, y: 0.36 }, { x: 0.82, y: 0.34 }],
+  sealink: [{ x: 0.16, y: 0.78 }, { x: 0.21, y: 0.72 }, { x: 0.28, y: 0.66 }, { x: 0.34, y: 0.62 }, { x: 0.40, y: 0.58 }],
+  jvlr:    [{ x: 0.10, y: 0.24 }, { x: 0.26, y: 0.26 }, { x: 0.42, y: 0.27 }, { x: 0.58, y: 0.27 }, { x: 0.74, y: 0.25 }],
+  nm:      [{ x: 0.72, y: 0.46 }, { x: 0.80, y: 0.54 }, { x: 0.86, y: 0.62 }, { x: 0.90, y: 0.74 }, { x: 0.94, y: 0.86 }],
+  // Coastal ring road (south-loop) for visual richness
+  coastal: [{ x: 0.18, y: 0.84 }, { x: 0.26, y: 0.88 }, { x: 0.38, y: 0.90 }, { x: 0.52, y: 0.88 }, { x: 0.62, y: 0.84 }, { x: 0.70, y: 0.78 }],
 };
 
 const CONGESTION_ZONES = [
-  { cx: 0.45, cy: 0.38, radius: 0.07, intensity: 0.85, name: 'BKC' },
-  { cx: 0.35, cy: 0.62, radius: 0.06, intensity: 0.70, name: 'Dharavi' },
-  { cx: 0.35, cy: 0.20, radius: 0.06, intensity: 0.75, name: 'Andheri' },
+  { cx: 0.45, cy: 0.38, radius: 0.08, intensity: 0.85, name: 'BKC' },
+  { cx: 0.35, cy: 0.62, radius: 0.07, intensity: 0.70, name: 'Dharavi' },
+  { cx: 0.36, cy: 0.22, radius: 0.07, intensity: 0.75, name: 'Andheri' },
+  { cx: 0.64, cy: 0.54, radius: 0.06, intensity: 0.55, name: 'Kurla' },
 ];
 
 const PATH_CONFIGS = [
-  { key: 'weh', count: 35, baseSpeed: 0.004 },
-  { key: 'eeh', count: 30, baseSpeed: 0.0035 },
-  { key: 'lbs', count: 25, baseSpeed: 0.003 },
-  { key: 'sealink', count: 12, baseSpeed: 0.005 },
-  { key: 'jvlr', count: 10, baseSpeed: 0.004 },
-  { key: 'nm', count: 8, baseSpeed: 0.006 },
+  { key: 'weh', count: 40, baseSpeed: 0.0035 },
+  { key: 'eeh', count: 34, baseSpeed: 0.0032 },
+  { key: 'lbs', count: 28, baseSpeed: 0.0028 },
+  { key: 'sealink', count: 14, baseSpeed: 0.0050 },
+  { key: 'jvlr', count: 14, baseSpeed: 0.0038 },
+  { key: 'nm', count: 10, baseSpeed: 0.0055 },
+  { key: 'coastal', count: 12, baseSpeed: 0.0042 },
 ];
 
 function lerp(a, b, t) { return a + (b - a) * t; }
 
+/**
+ * Catmull-Rom interpolation across a path of points.
+ * Returns smooth (x,y) for global t in [0,1].
+ */
 function getPositionOnPath(path, t) {
   const n = path.length - 1;
-  const segment = Math.min(Math.floor(t * n), n - 1);
-  const localT = t * n - segment;
-  const p1 = path[segment];
-  const p2 = path[segment + 1];
-  return { x: lerp(p1.x, p2.x, localT), y: lerp(p1.y, p2.y, localT) };
+  const tt = Math.max(0, Math.min(1, t));
+  const seg = Math.min(Math.floor(tt * n), n - 1);
+  const localT = tt * n - seg;
+  const p0 = path[Math.max(0, seg - 1)];
+  const p1 = path[seg];
+  const p2 = path[seg + 1];
+  const p3 = path[Math.min(n, seg + 2)];
+  const t2 = localT * localT;
+  const t3 = t2 * localT;
+  const x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * localT + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3);
+  const y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * localT + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3);
+  return { x, y };
 }
 
 function getCongestionFactor(nx, ny, zones, emergencyMode) {
@@ -61,6 +79,8 @@ function initParticles() {
         t: Math.random(),
         speed: baseSpeed * (0.7 + Math.random() * 0.6),
         dir: Math.random() > 0.3 ? 1 : -1,
+        // Each particle keeps a short trail (last positions) for motion-blur look
+        trail: [],
       });
     }
   });
@@ -80,6 +100,8 @@ export default function DigitalTwin() {
   const [activeLayer, setActiveLayer] = useState('Traffic');
   const [hudStats, setHudStats] = useState(HUD_STATS);
   const isEmergency = activeLayer === 'Emergency';
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   const drawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -89,14 +111,18 @@ export default function DigitalTwin() {
 
     // Background
     if (isEmergency) {
-      ctx.fillStyle = '#120208';
+      ctx.fillStyle = isLight ? '#fce8ee' : '#120208';
     } else {
-      ctx.fillStyle = 'var(--bg-page)';
+      ctx.fillStyle = isLight ? '#eef3fa' : '#020817';
     }
     ctx.fillRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = isEmergency ? 'rgba(255,77,109,0.04)' : 'rgba(0,217,255,0.04)';
+    if (isLight) {
+      ctx.strokeStyle = isEmergency ? 'rgba(230,48,87,0.10)' : 'rgba(10,30,60,0.08)';
+    } else {
+      ctx.strokeStyle = isEmergency ? 'rgba(255,77,109,0.04)' : 'rgba(0,217,255,0.04)';
+    }
     ctx.lineWidth = 1;
     for (let x = 0; x < W; x += 40) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
@@ -105,9 +131,9 @@ export default function DigitalTwin() {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
 
-    // Rain overlay
+    // Rain overlay (vertical streaks)
     rainOffset.current = (rainOffset.current + 0.5) % (W / 60);
-    ctx.strokeStyle = 'rgba(0,217,255,0.04)';
+    ctx.strokeStyle = isLight ? 'rgba(0,149,199,0.10)' : 'rgba(0,217,255,0.05)';
     ctx.lineWidth = 1;
     for (let i = 0; i < 60; i++) {
       const x = (i * (W / 60) + rainOffset.current * 3) % W;
@@ -135,47 +161,75 @@ export default function DigitalTwin() {
       ctx.fill();
     });
 
-    // Draw road network
-    const roadColor = isEmergency ? '#FF4D6D' : '#00D9FF';
+    // Draw road network with smooth Catmull-Rom curves sampled at 64 segments
+    const drawSmoothPath = (path, samples = 64) => {
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const tt = i / samples;
+        const pt = getPositionOnPath(path, tt);
+        const px = pt.x * W;
+        const py = pt.y * H;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+    };
+
     Object.entries(ROAD_PATHS).forEach(([key, path]) => {
       const isSealink = key === 'sealink';
       const isEeh = key === 'eeh';
+      const isCoastal = key === 'coastal';
+
+      // Underglow stroke (wider, low alpha) — adds depth
       ctx.save();
-      ctx.shadowBlur = isEmergency ? 6 : 10;
-      ctx.shadowColor = isEmergency ? '#FF4D6D' : (isEeh ? '#7B61FF' : '#00D9FF');
-      ctx.strokeStyle = isEmergency ? '#FF4D6D88' : (isEeh ? '#7B61FF' : '#00D9FF');
-      ctx.lineWidth = isSealink ? 2.5 : (key === 'weh' || key === 'eeh' ? 2 : 1.5);
-      ctx.beginPath();
-      path.forEach((pt, i) => {
-        const px = pt.x * W, py = pt.y * H;
-        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-      });
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowBlur = isEmergency ? 8 : 14;
+      ctx.shadowColor = isEmergency ? '#FF4D6D' : (isEeh ? '#7B61FF' : isCoastal ? '#00E676' : '#00D9FF');
+      ctx.strokeStyle = isEmergency
+        ? 'rgba(255,77,109,0.18)'
+        : isEeh ? 'rgba(123,97,255,0.20)'
+        : isCoastal ? 'rgba(0,230,118,0.18)'
+        : 'rgba(0,217,255,0.20)';
+      ctx.lineWidth = isSealink ? 7 : (key === 'weh' || key === 'eeh' ? 6 : 5);
+      drawSmoothPath(path);
+      ctx.stroke();
+      ctx.restore();
+
+      // Bright core stroke
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowBlur = isEmergency ? 4 : 8;
+      ctx.shadowColor = isEmergency ? '#FF4D6D' : (isEeh ? '#7B61FF' : isCoastal ? '#00E676' : '#00D9FF');
+      ctx.strokeStyle = isEmergency ? '#FF4D6Dcc' : (isEeh ? '#7B61FF' : isCoastal ? '#00E676' : '#00D9FF');
+      ctx.lineWidth = isSealink ? 2.5 : (key === 'weh' || key === 'eeh' ? 2 : 1.6);
+      drawSmoothPath(path);
       ctx.stroke();
       ctx.restore();
     });
 
-    // Emergency route
+    // Emergency route — smooth bezier curve
     if (isEmergency) {
-      const emergPath = [{ x: 0.35, y: 0.20 }, { x: 0.45, y: 0.35 }, { x: 0.55, y: 0.55 }, { x: 0.65, y: 0.70 }];
+      const emergPath = [
+        { x: 0.35, y: 0.20 }, { x: 0.42, y: 0.30 }, { x: 0.50, y: 0.42 },
+        { x: 0.58, y: 0.55 }, { x: 0.64, y: 0.65 }, { x: 0.70, y: 0.74 },
+      ];
       ctx.save();
       const t2 = (Date.now() / 800) % 1;
-      ctx.shadowBlur = 20;
+      ctx.shadowBlur = 24;
       ctx.shadowColor = '#00E676';
-      ctx.strokeStyle = `rgba(0,230,118,${0.4 + Math.sin(Date.now() / 300) * 0.4})`;
-      ctx.lineWidth = 3;
-      ctx.setLineDash([12, 6]);
-      ctx.lineDashOffset = -t2 * 18;
-      ctx.beginPath();
-      emergPath.forEach((pt, i) => {
-        const px = pt.x * W, py = pt.y * H;
-        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-      });
+      ctx.strokeStyle = `rgba(0,230,118,${0.45 + Math.sin(Date.now() / 300) * 0.4})`;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.setLineDash([14, 8]);
+      ctx.lineDashOffset = -t2 * 22;
+      drawSmoothPath(emergPath, 80);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
     }
 
-    // Update & draw particles
+    // Update & draw particles with motion-blur trails
     const speedMultiplier = isEmergency ? 0.3 : 1;
     particlesRef.current.forEach(p => {
       const path = ROAD_PATHS[p.pathKey];
@@ -186,6 +240,10 @@ export default function DigitalTwin() {
       p.t = (p.t + speed * p.dir + 1) % 1;
       const px = pos.x * W, py = pos.y * H;
 
+      // Maintain a short trail (last 6 positions)
+      p.trail.push([px, py]);
+      if (p.trail.length > 6) p.trail.shift();
+
       const speedRatio = speed / p.speed;
       let color;
       if (isEmergency) {
@@ -193,9 +251,27 @@ export default function DigitalTwin() {
       } else {
         color = speedRatio > 0.7 ? '#00D9FF' : speedRatio > 0.4 ? '#FFAA00' : '#FF4D6D';
       }
+
+      // Trail (fading line)
+      if (p.trail.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.6;
+        for (let i = 1; i < p.trail.length; i++) {
+          ctx.globalAlpha = (i / p.trail.length) * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(p.trail[i - 1][0], p.trail[i - 1][1]);
+          ctx.lineTo(p.trail[i][0], p.trail[i][1]);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Head dot with glow
       const r = isEmergency ? 4 : 3;
       ctx.save();
-      ctx.shadowBlur = 6;
+      ctx.shadowBlur = 10;
       ctx.shadowColor = color;
       ctx.fillStyle = color;
       ctx.beginPath();
@@ -204,15 +280,15 @@ export default function DigitalTwin() {
       ctx.restore();
     });
 
-    // Zone labels
+    // Zone labels — theme-aware
     zones.forEach(zone => {
-      ctx.fillStyle = 'rgba(var(--c-text-rgb),0.5)';
-      ctx.font = '10px Outfit, sans-serif';
+      ctx.fillStyle = isLight ? 'rgba(10,22,40,0.6)' : 'rgba(255,255,255,0.5)';
+      ctx.font = '11px Outfit, sans-serif';
       ctx.fillText(zone.name, zone.cx * W + zone.radius * W + 4, zone.cy * H);
     });
 
     rafRef.current = requestAnimationFrame(drawCanvas);
-  }, [isEmergency]);
+  }, [isEmergency, isLight]);
 
   useEffect(() => {
     rafRef.current = requestAnimationFrame(drawCanvas);

@@ -83,7 +83,7 @@
 /* ============ RESET & BASE ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   background-color: var(--bg-page);
@@ -91,10 +91,13 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   cursor: none;
   transition: background-color 400ms var(--ease-expo), color 400ms var(--ease-expo);
 }
+
+/* Belt and suspenders — every section must clip horizontally on mobile */
+section { overflow-x: clip; }
 
 /* Hide custom cursor on touch / small devices for native feel */
 @media (max-width: 1024px), (hover: none) {
@@ -358,6 +361,9 @@ a, button { transition: opacity 150ms, color 150ms, background 150ms, border-col
   .rsp-grid-side { grid-template-columns: 1fr !important; gap: 16px !important; }
   .rsp-grid-3col { grid-template-columns: 1fr 1fr !important; }
   .rsp-grid-4col { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .rsp-grid-4col > * { min-width: 0 !important; }
+  .rsp-grid-3col > * { min-width: 0 !important; }
+  .rsp-grid-2col > *, .rsp-grid-side > * { min-width: 0 !important; }
   .rsp-form-row { grid-template-columns: 1fr !important; gap: 12px !important; }
   .rsp-flex-col { flex-direction: column !important; align-items: stretch !important; gap: 16px !important; }
   .rsp-hide-mobile { display: none !important; }
