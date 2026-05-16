@@ -91,7 +91,7 @@ export default function DigitalTwin() {
     if (isEmergency) {
       ctx.fillStyle = '#120208';
     } else {
-      ctx.fillStyle = '#020817';
+      ctx.fillStyle = 'var(--bg-page)';
     }
     ctx.fillRect(0, 0, W, H);
 
@@ -206,7 +206,7 @@ export default function DigitalTwin() {
 
     // Zone labels
     zones.forEach(zone => {
-      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.fillStyle = 'rgba(var(--c-text-rgb),0.5)';
       ctx.font = '10px Outfit, sans-serif';
       ctx.fillText(zone.name, zone.cx * W + zone.radius * W + 4, zone.cy * H);
     });
@@ -247,7 +247,8 @@ export default function DigitalTwin() {
     <section
       id="digital-twin"
       data-testid="digital-twin-section"
-      style={{ background: '#020817', padding: '100px 24px' }}
+      className="rsp-section"
+      style={{ background: 'var(--bg-page)', padding: '100px 24px' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <motion.div
@@ -261,10 +262,10 @@ export default function DigitalTwin() {
             REAL-TIME SIMULATION
           </div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, margin: 0 }}>
-            <span style={{ color: 'white' }}>Digital Urban </span>
+            <span style={{ color: 'var(--c-text)' }}>Digital Urban </span>
             <span style={{ color: '#00D9FF' }}>Twin</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
+          <p style={{ color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
             Live particle simulation of Mumbai's road network with AI congestion modeling
           </p>
         </motion.div>
@@ -291,7 +292,7 @@ export default function DigitalTwin() {
               position: 'absolute',
               top: '16px',
               left: '16px',
-              background: 'rgba(2,8,23,0.8)',
+              background: 'rgba(var(--bg-page-rgb),0.8)',
               border: `1px solid ${isEmergency ? 'rgba(255,77,109,0.4)' : 'rgba(0,217,255,0.3)'}`,
               borderRadius: '8px',
               padding: '8px 12px',
@@ -309,6 +310,7 @@ export default function DigitalTwin() {
           {/* Top-right Layer toggle */}
           <div
             data-testid="layer-toggle"
+            className="rsp-hide-mobile"
             style={{
               position: 'absolute',
               top: '16px',
@@ -325,11 +327,11 @@ export default function DigitalTwin() {
                 data-testid={`layer-btn-${layer.toLowerCase()}`}
                 onClick={() => setActiveLayer(layer)}
                 style={{
-                  background: activeLayer === layer ? (layer === 'Emergency' ? '#FF4D6D' : 'rgba(0,217,255,0.2)') : 'rgba(2,8,23,0.7)',
+                  background: activeLayer === layer ? (layer === 'Emergency' ? '#FF4D6D' : 'rgba(0,217,255,0.2)') : 'rgba(var(--bg-page-rgb),0.7)',
                   border: `1px solid ${activeLayer === layer ? (layer === 'Emergency' ? '#FF4D6D' : '#00D9FF') : 'rgba(0,217,255,0.2)'}`,
                   borderRadius: '6px',
                   padding: '5px 10px',
-                  color: activeLayer === layer ? 'white' : 'rgba(255,255,255,0.5)',
+                  color: activeLayer === layer ? 'var(--c-text)' : 'rgba(var(--c-text-rgb),0.5)',
                   fontSize: '11px',
                   fontFamily: 'var(--font-body)',
                   cursor: 'pointer',
@@ -360,12 +362,12 @@ export default function DigitalTwin() {
               <div
                 key={i}
                 style={{
-                  background: 'rgba(2,8,23,0.85)',
+                  background: 'rgba(var(--bg-page-rgb),0.85)',
                   border: '1px solid rgba(0,217,255,0.2)',
                   borderRadius: '6px',
                   padding: '5px 12px',
                   fontSize: '11px',
-                  color: 'rgba(255,255,255,0.7)',
+                  color: 'rgba(var(--c-text-rgb),0.7)',
                   fontFamily: 'var(--font-body)',
                   backdropFilter: 'blur(8px)',
                   whiteSpace: 'nowrap',
@@ -376,6 +378,40 @@ export default function DigitalTwin() {
             ))}
           </div>
         </motion.div>
+
+        {/* Mobile layer toggle — visible only on small screens */}
+        <div
+          data-testid="layer-toggle-mobile"
+          className="rsp-show-mobile"
+          style={{
+            display: 'none',
+            gap: '6px',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            marginTop: '14px',
+          }}
+        >
+          {LAYER_OPTIONS.map(layer => (
+            <button
+              key={layer}
+              data-testid={`layer-btn-mobile-${layer.toLowerCase()}`}
+              onClick={() => setActiveLayer(layer)}
+              style={{
+                background: activeLayer === layer ? (layer === 'Emergency' ? '#FF4D6D' : 'rgba(0,217,255,0.2)') : 'rgba(var(--bg-page-rgb),0.7)',
+                border: `1px solid ${activeLayer === layer ? (layer === 'Emergency' ? '#FF4D6D' : '#00D9FF') : 'rgba(0,217,255,0.2)'}`,
+                borderRadius: '6px',
+                padding: '6px 12px',
+                color: activeLayer === layer ? '#fff' : 'rgba(var(--c-text-rgb),0.6)',
+                fontSize: '12px',
+                fontFamily: 'var(--font-body)',
+                cursor: 'pointer',
+                transition: 'all 200ms',
+              }}
+            >
+              {layer}
+            </button>
+          ))}
+        </div>
 
         {/* Legend */}
         <div style={{ display: 'flex', gap: '24px', justifyContent: 'center', marginTop: '16px', flexWrap: 'wrap' }}>
@@ -388,7 +424,7 @@ export default function DigitalTwin() {
           ].map(item => (
             <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: item.color, boxShadow: `0 0 6px ${item.color}` }} />
-              <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)' }}>{item.label}</span>
+              <span style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)' }}>{item.label}</span>
             </div>
           ))}
         </div>

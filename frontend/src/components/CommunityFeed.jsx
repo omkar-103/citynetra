@@ -80,16 +80,16 @@ function ReportCard({ report, isNew }) {
               {report.severity}
             </span>
           </div>
-          <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', fontWeight: 600, color: 'white', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', fontWeight: 600, color: 'var(--c-text)', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {report.location}
           </div>
-          <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', lineHeight: 1.4, marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', lineHeight: 1.4, marginBottom: '8px' }}>
             {report.description.substring(0, 80)}{report.description.length > 80 ? '…' : ''}
           </div>
           {/* Trust bar */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-            <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-body)' }}>Trust</span>
-            <div style={{ flex: 1, height: '3px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden' }}>
+            <span style={{ fontSize: '10px', color: 'rgba(var(--c-text-rgb),0.35)', fontFamily: 'var(--font-body)' }}>Trust</span>
+            <div style={{ flex: 1, height: '3px', background: 'rgba(var(--c-text-rgb),0.08)', borderRadius: '2px', overflow: 'hidden' }}>
               <div style={{ width: `${report.trustScore}%`, height: '100%', background: `linear-gradient(90deg, ${cfg.color}, #00E676)`, borderRadius: '2px' }} />
             </div>
             <span style={{ fontSize: '10px', color: cfg.color, fontFamily: 'var(--font-body)', fontWeight: 600 }}>{report.trustScore}%</span>
@@ -100,10 +100,10 @@ function ReportCard({ report, isNew }) {
               onClick={() => { if (!voted) { setUpvotes(u => u + 1); setVoted(true); }}}
               style={{
                 display: 'flex', alignItems: 'center', gap: '4px',
-                background: voted ? `${cfg.color}25` : 'rgba(255,255,255,0.05)',
-                border: `1px solid ${voted ? cfg.color : 'rgba(255,255,255,0.1)'}`,
+                background: voted ? `${cfg.color}25` : 'rgba(var(--c-text-rgb),0.05)',
+                border: `1px solid ${voted ? cfg.color : 'rgba(var(--c-text-rgb),0.1)'}`,
                 borderRadius: '6px', padding: '3px 8px', cursor: 'pointer',
-                color: voted ? cfg.color : 'rgba(255,255,255,0.5)',
+                color: voted ? cfg.color : 'rgba(var(--c-text-rgb),0.5)',
                 fontSize: '11px', fontFamily: 'var(--font-body)',
                 transition: 'all 200ms',
               }}
@@ -116,7 +116,7 @@ function ReportCard({ report, isNew }) {
                 ✓ Verified by AI
               </span>
             )}
-            <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.25)', fontFamily: 'var(--font-body)', marginLeft: 'auto' }}>{report.time}</span>
+            <span style={{ fontSize: '10px', color: 'rgba(var(--c-text-rgb),0.25)', fontFamily: 'var(--font-body)', marginLeft: 'auto' }}>{report.time}</span>
           </div>
         </div>
       </div>
@@ -130,8 +130,8 @@ function ZoneDensityRings({ reports }) {
   return (
     <svg width="260" height="260" style={{ display: 'block', margin: '0 auto' }}>
       {/* Center label */}
-      <text x={cx} y={cy - 8} textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10" fontFamily="Outfit, sans-serif">REPORT</text>
-      <text x={cx} y={cy + 8} textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10" fontFamily="Outfit, sans-serif">DENSITY</text>
+      <text x={cx} y={cy - 8} textAnchor="middle" fill="rgba(var(--c-text-rgb),0.5)" fontSize="10" fontFamily="Outfit, sans-serif">REPORT</text>
+      <text x={cx} y={cy + 8} textAnchor="middle" fill="rgba(var(--c-text-rgb),0.5)" fontSize="10" fontFamily="Outfit, sans-serif">DENSITY</text>
       {ZONE_RINGS.map((zone, i) => {
         const circumference = 2 * Math.PI * zone.radius;
         const fillRatio = Math.min(zone.reports / maxR, 1);
@@ -185,7 +185,7 @@ function SubmitModal({ onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       style={{
-        position: 'fixed', inset: 0, background: 'rgba(2,8,23,0.85)',
+        position: 'fixed', inset: 0, background: 'rgba(var(--bg-page-rgb),0.85)',
         backdropFilter: 'blur(8px)', zIndex: 9999,
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px',
       }}
@@ -205,26 +205,26 @@ function SubmitModal({ onClose }) {
           position: 'relative',
         }}
       >
-        <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)' }}>
+        <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(var(--c-text-rgb),0.4)' }}>
           <X size={18} />
         </button>
         {submitted ? (
           <div style={{ textAlign: 'center', padding: '20px 0' }}>
             <div style={{ fontSize: '32px', marginBottom: '12px' }}>✓</div>
             <div style={{ color: '#00E676', fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 600 }}>Report Submitted</div>
-            <div style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-body)', fontSize: '13px', marginTop: '6px' }}>AI verification in progress...</div>
+            <div style={{ color: 'rgba(var(--c-text-rgb),0.4)', fontFamily: 'var(--font-body)', fontSize: '13px', marginTop: '6px' }}>AI verification in progress...</div>
           </div>
         ) : (
           <>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 700, color: 'white', marginBottom: '24px' }}>Submit City Report</h3>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 700, color: 'var(--c-text)', marginBottom: '24px' }}>Submit City Report</h3>
             {[
               { label: 'Category', node: (
                 <select
                   value={form.category}
                   onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
-                  style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(0,217,255,0.2)', borderRadius: '8px', padding: '10px 12px', color: 'white', fontFamily: 'var(--font-body)', fontSize: '13px', outline: 'none' }}
+                  style={{ width: '100%', background: 'rgba(var(--c-text-rgb),0.05)', border: '1px solid rgba(0,217,255,0.2)', borderRadius: '8px', padding: '10px 12px', color: 'var(--c-text)', fontFamily: 'var(--font-body)', fontSize: '13px', outline: 'none' }}
                 >
-                  {Object.keys(CATEGORY_CONFIG).map(k => <option key={k} value={k} style={{ background: '#071426' }}>{k}</option>)}
+                  {Object.keys(CATEGORY_CONFIG).map(k => <option key={k} value={k} style={{ background: 'var(--bg-deep)' }}>{k}</option>)}
                 </select>
               )},
               { label: 'Location', node: (
@@ -232,7 +232,7 @@ function SubmitModal({ onClose }) {
                   placeholder="e.g. SV Road near Vile Parle flyover"
                   value={form.location}
                   onChange={e => setForm(f => ({ ...f, location: e.target.value }))}
-                  style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(0,217,255,0.2)', borderRadius: '8px', padding: '10px 12px', color: 'white', fontFamily: 'var(--font-body)', fontSize: '13px', outline: 'none' }}
+                  style={{ width: '100%', background: 'rgba(var(--c-text-rgb),0.05)', border: '1px solid rgba(0,217,255,0.2)', borderRadius: '8px', padding: '10px 12px', color: 'var(--c-text)', fontFamily: 'var(--font-body)', fontSize: '13px', outline: 'none' }}
                 />
               )},
               { label: 'Description', node: (
@@ -241,12 +241,12 @@ function SubmitModal({ onClose }) {
                   value={form.description}
                   onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                   rows={3}
-                  style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(0,217,255,0.2)', borderRadius: '8px', padding: '10px 12px', color: 'white', fontFamily: 'var(--font-body)', fontSize: '13px', outline: 'none', resize: 'none' }}
+                  style={{ width: '100%', background: 'rgba(var(--c-text-rgb),0.05)', border: '1px solid rgba(0,217,255,0.2)', borderRadius: '8px', padding: '10px 12px', color: 'var(--c-text)', fontFamily: 'var(--font-body)', fontSize: '13px', outline: 'none', resize: 'none' }}
                 />
               )},
             ].map(({ label, node }) => (
               <div key={label} style={{ marginBottom: '16px' }}>
-                <label style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', display: 'block', marginBottom: '6px' }}>{label}</label>
+                <label style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', display: 'block', marginBottom: '6px' }}>{label}</label>
                 {node}
               </div>
             ))}
@@ -258,7 +258,7 @@ function SubmitModal({ onClose }) {
               style={{
                 width: '100%', background: 'linear-gradient(135deg, #00D9FF, #7B61FF)',
                 border: 'none', borderRadius: '10px', padding: '12px',
-                color: 'white', fontFamily: 'var(--font-body)', fontWeight: 600,
+                color: '#fff', fontFamily: 'var(--font-body)', fontWeight: 600,
                 fontSize: '14px', cursor: 'pointer',
               }}
             >
@@ -310,7 +310,8 @@ export default function CommunityFeed() {
     <section
       id="community-pulse"
       data-testid="community-feed-section"
-      style={{ background: 'linear-gradient(180deg, #020817 0%, #071426 50%, #020817 100%)', padding: '100px 24px' }}
+      className="rsp-section"
+      style={{ background: 'linear-gradient(180deg, var(--bg-page) 0%, var(--bg-deep) 50%, var(--bg-page) 100%)', padding: '100px 24px' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         {/* Heading */}
@@ -325,15 +326,15 @@ export default function CommunityFeed() {
             CROWDSOURCED INTELLIGENCE
           </div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, margin: 0 }}>
-            <span style={{ color: 'white' }}>Community </span>
+            <span style={{ color: 'var(--c-text)' }}>Community </span>
             <span style={{ color: '#7B61FF' }}>Pulse Feed</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
+          <p style={{ color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
             Live citizen reports AI-verified in under 4 seconds — trust-scored and geo-validated
           </p>
         </motion.div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '32px', alignItems: 'start' }}>
+        <div className="rsp-grid-side" style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '32px', alignItems: 'start' }}>
           {/* Feed */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -346,6 +347,7 @@ export default function CommunityFeed() {
               data-testid="community-feed-list"
               onMouseEnter={() => { pausedRef.current = true; }}
               onMouseLeave={() => { pausedRef.current = false; }}
+              className="rsp-feed"
               style={{
                 height: '560px',
                 overflowY: 'auto',
@@ -396,14 +398,14 @@ export default function CommunityFeed() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              background: 'rgba(255,255,255,0.04)',
+              background: 'rgba(var(--c-text-rgb),0.04)',
               border: '1px solid rgba(0,217,255,0.12)',
               borderRadius: '16px',
               padding: '24px',
               backdropFilter: 'blur(20px)',
             }}
           >
-            <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', letterSpacing: '2px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '20px', textAlign: 'center' }}>
+            <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.4)', letterSpacing: '2px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '20px', textAlign: 'center' }}>
               INCIDENT DENSITY BY ZONE
             </div>
             <ZoneDensityRings reports={reports} />
@@ -411,13 +413,13 @@ export default function CommunityFeed() {
               {ZONE_RINGS.map(zone => (
                 <div key={zone.name} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '5px 0' }}>
                   <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: zone.color, boxShadow: `0 0 6px ${zone.color}` }} />
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)', flex: 1 }}>{zone.name}</span>
+                  <span style={{ fontSize: '12px', color: 'rgba(var(--c-text-rgb),0.6)', fontFamily: 'var(--font-body)', flex: 1 }}>{zone.name}</span>
                   <span style={{ fontSize: '12px', color: zone.color, fontFamily: 'var(--font-display)', fontWeight: 600 }}>{zone.reports} reports</span>
                 </div>
               ))}
             </div>
-            <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-body)', textAlign: 'center' }}>
+            <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(var(--c-text-rgb),0.06)' }}>
+              <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.3)', fontFamily: 'var(--font-body)', textAlign: 'center' }}>
                 AI verification: <span style={{ color: '#00E676' }}>avg 3.8 sec</span>
               </div>
             </div>

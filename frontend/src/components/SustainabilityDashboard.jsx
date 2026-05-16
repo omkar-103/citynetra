@@ -91,8 +91,8 @@ function MetricCard({ metric }) {
       data-testid={`sustainability-card-${metric.key}`}
       whileHover={{ y: -3, borderColor: `${metric.color}44` }}
       style={{
-        background: 'rgba(255,255,255,0.04)',
-        border: `1px solid rgba(255,255,255,0.08)`,
+        background: 'rgba(var(--c-text-rgb),0.04)',
+        border: `1px solid rgba(var(--c-text-rgb),0.08)`,
         borderRadius: '16px',
         padding: '24px',
         backdropFilter: 'blur(20px)',
@@ -113,7 +113,7 @@ function MetricCard({ metric }) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <Icon size={14} color={metric.color} />
-            <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)' }}>
+            <span style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.4)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)' }}>
               {metric.label}
             </span>
           </div>
@@ -134,7 +134,7 @@ function MetricCard({ metric }) {
           <AnimatedCounter target={metric.value} decimals={metric.decimals} />
         </span>
       </div>
-      <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-body)', marginBottom: '16px' }}>
+      <div style={{ fontSize: '12px', color: 'rgba(var(--c-text-rgb),0.35)', fontFamily: 'var(--font-body)', marginBottom: '16px' }}>
         {metric.unit}
       </div>
 
@@ -148,7 +148,7 @@ function MetricCard({ metric }) {
             </linearGradient>
           </defs>
           <Tooltip
-            contentStyle={{ background: '#071426', border: `1px solid ${metric.color}44`, borderRadius: '6px', fontSize: '10px', fontFamily: 'var(--font-body)', color: 'white', padding: '4px 8px' }}
+            contentStyle={{ background: 'var(--bg-deep)', border: `1px solid ${metric.color}44`, borderRadius: '6px', fontSize: '10px', fontFamily: 'var(--font-body)', color: 'var(--c-text)', padding: '4px 8px' }}
             formatter={(v) => [metric.decimals > 0 ? v.toFixed(metric.decimals) : v.toLocaleString(), metric.unit]}
             labelFormatter={(label) => label}
           />
@@ -165,7 +165,7 @@ function MetricCard({ metric }) {
       </ResponsiveContainer>
 
       {/* Punchline */}
-      <div style={{ marginTop: '8px', fontSize: '11px', color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-body)', fontStyle: 'italic', lineHeight: 1.3 }}>
+      <div style={{ marginTop: '8px', fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.3)', fontFamily: 'var(--font-body)', fontStyle: 'italic', lineHeight: 1.3 }}>
         {metric.punchline}
       </div>
     </motion.div>
@@ -177,7 +177,8 @@ export default function SustainabilityDashboard() {
     <section
       id="sustainability"
       data-testid="sustainability-section"
-      style={{ background: '#020817', padding: '100px 24px' }}
+      className="rsp-section"
+      style={{ background: 'var(--bg-page)', padding: '100px 24px' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <motion.div
@@ -191,10 +192,10 @@ export default function SustainabilityDashboard() {
             ENVIRONMENTAL IMPACT
           </div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, margin: 0 }}>
-            <span style={{ color: 'white' }}>Sustainability </span>
+            <span style={{ color: 'var(--c-text)' }}>Sustainability </span>
             <span style={{ color: '#00E676' }}>Dashboard</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginTop: '12px', maxWidth: '560px', margin: '12px auto 0' }}>
+          <p style={{ color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', marginTop: '12px', maxWidth: '560px', margin: '12px auto 0' }}>
             Every route optimization cascades into real-world fuel savings, carbon reduction, and time returned to Mumbai&apos;s 20 million citizens
           </p>
         </motion.div>
@@ -205,6 +206,7 @@ export default function SustainabilityDashboard() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+          className="rsp-grid-4col"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px', marginBottom: '48px' }}
         >
           {METRICS.map((metric, i) => (
@@ -234,15 +236,15 @@ export default function SustainabilityDashboard() {
           }}
         >
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: '400px', height: '200px', background: 'radial-gradient(ellipse, rgba(0,230,118,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
-          <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-body)', marginBottom: '8px', letterSpacing: '2px', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '13px', color: 'rgba(var(--c-text-rgb),0.4)', fontFamily: 'var(--font-body)', marginBottom: '8px', letterSpacing: '2px', textTransform: 'uppercase' }}>
             THE REAL IMPACT
           </div>
-          <div style={{ fontSize: 'clamp(18px, 2.5vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'white', lineHeight: 1.3 }}>
+          <div style={{ fontSize: 'clamp(18px, 2.5vw, 26px)', fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--c-text)', lineHeight: 1.3 }}>
             CityNetra has returned{' '}
             <span style={{ color: '#00E676' }}>9,400 hours</span>
             {' '}to Mumbai commuters this month alone.
           </div>
-          <div style={{ fontSize: '16px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginTop: '8px' }}>
+          <div style={{ fontSize: '16px', color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', marginTop: '8px' }}>
             That&apos;s{' '}
             <span style={{ color: '#00D9FF', fontWeight: 600 }}>over 1 year of human life.</span>
             {' '}Every single month.

@@ -2,9 +2,7 @@ import { useEffect, useRef, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ChevronDown, Zap, Activity, Clock } from 'lucide-react';
-
-const RAIN_COUNT = 120;
-const PARTICLE_COUNT = 60;
+import { useViewport } from '../hooks/useViewport';
 
 function MumbaiSkyline() {
   return (
@@ -97,6 +95,9 @@ function MumbaiSkyline() {
 export default function Hero() {
   const particlesRef = useRef([]);
   const containerRef = useRef(null);
+  const { isMobile, isTablet } = useViewport();
+  const RAIN_COUNT = isMobile ? 40 : isTablet ? 80 : 120;
+  const PARTICLE_COUNT = isMobile ? 18 : isTablet ? 40 : 60;
 
   const rainParticles = useMemo(() => (
     Array.from({ length: RAIN_COUNT }, (_, i) => ({
@@ -107,7 +108,7 @@ export default function Hero() {
       delay: Math.random() * 2,
       opacity: 0.2 + Math.random() * 0.3,
     }))
-  ), []);
+  ), [RAIN_COUNT]);
 
   const floatingParticles = useMemo(() => (
     Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
@@ -117,7 +118,7 @@ export default function Hero() {
       size: 2 + Math.random() * 2,
       color: Math.random() > 0.5 ? '#00D9FF' : '#7B61FF',
     }))
-  ), []);
+  ), [PARTICLE_COUNT]);
 
   useEffect(() => {
     particlesRef.current.forEach((el, i) => {
@@ -144,7 +145,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       data-testid="hero-section"
-      style={{ height: '100vh', overflow: 'hidden', position: 'relative', background: 'linear-gradient(180deg, #020817 0%, #071426 100%)' }}
+      style={{ height: '100vh', overflow: 'hidden', position: 'relative', background: 'linear-gradient(180deg, var(--bg-page) 0%, var(--bg-deep) 100%)' }}
     >
       {/* Animated grid */}
       <div className="hero-grid" style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
@@ -230,7 +231,7 @@ export default function Hero() {
             letterSpacing: '-2px',
           }}
         >
-          <span style={{ color: '#ffffff' }}>Predict Mumbai</span>
+          <span style={{ color: 'var(--c-text)' }}>Predict Mumbai</span>
           <br />
           <span style={{ background: 'linear-gradient(90deg, #00D9FF, #7B61FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             Before It Reacts
@@ -244,7 +245,7 @@ export default function Hero() {
           style={{
             fontFamily: 'var(--font-body)',
             fontSize: '18px',
-            color: 'rgba(255,255,255,0.65)',
+            color: 'rgba(var(--c-text-rgb),0.65)',
             maxWidth: '600px',
             lineHeight: 1.6,
             margin: '20px 0 40px',
@@ -269,7 +270,7 @@ export default function Hero() {
               border: 'none',
               borderRadius: '10px',
               padding: '14px 32px',
-              color: 'white',
+              color: '#fff',
               fontSize: '15px',
               fontFamily: 'var(--font-body)',
               fontWeight: 600,
@@ -288,7 +289,7 @@ export default function Hero() {
               border: '1px solid rgba(0,217,255,0.4)',
               borderRadius: '10px',
               padding: '14px 32px',
-              color: 'white',
+              color: 'var(--c-text)',
               fontSize: '15px',
               fontFamily: 'var(--font-body)',
               fontWeight: 500,
@@ -308,12 +309,13 @@ export default function Hero() {
         initial="hidden"
         animate="visible"
         variants={statVariants}
+        className="rsp-hide-mobile"
         style={{
           position: 'absolute',
           top: '22%',
           left: '5%',
           zIndex: 6,
-          background: 'rgba(255,255,255,0.06)',
+          background: 'rgba(var(--c-text-rgb),0.06)',
           border: '1px solid rgba(0,217,255,0.15)',
           borderRadius: '16px',
           backdropFilter: 'blur(20px)',
@@ -323,10 +325,10 @@ export default function Hero() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
           <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#FF4D6D', animation: 'pulse-dot 2s infinite' }} />
-          <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)', letterSpacing: '2px', textTransform: 'uppercase' }}>LIVE ALERTS</span>
+          <span style={{ fontSize: '10px', color: 'rgba(var(--c-text-rgb),0.5)', fontFamily: 'var(--font-body)', letterSpacing: '2px', textTransform: 'uppercase' }}>LIVE ALERTS</span>
         </div>
         <div style={{ fontSize: '36px', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#FF4D6D', lineHeight: 1 }}>24</div>
-        <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginTop: '4px', fontFamily: 'var(--font-body)' }}>Active zones</div>
+        <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.4)', marginTop: '4px', fontFamily: 'var(--font-body)' }}>Active zones</div>
       </motion.div>
 
       <motion.div
@@ -335,12 +337,13 @@ export default function Hero() {
         initial="hidden"
         animate="visible"
         variants={statVariants}
+        className="rsp-hide-mobile"
         style={{
           position: 'absolute',
           top: '22%',
           right: '5%',
           zIndex: 6,
-          background: 'rgba(255,255,255,0.06)',
+          background: 'rgba(var(--c-text-rgb),0.06)',
           border: '1px solid rgba(0,217,255,0.15)',
           borderRadius: '16px',
           backdropFilter: 'blur(20px)',
@@ -350,10 +353,10 @@ export default function Hero() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
           <Activity size={10} color="#00E676" />
-          <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)', letterSpacing: '2px', textTransform: 'uppercase' }}>CITY HEALTH</span>
+          <span style={{ fontSize: '10px', color: 'rgba(var(--c-text-rgb),0.5)', fontFamily: 'var(--font-body)', letterSpacing: '2px', textTransform: 'uppercase' }}>CITY HEALTH</span>
         </div>
         <div style={{ fontSize: '36px', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#00E676', lineHeight: 1 }}>94%</div>
-        <div style={{ height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', marginTop: '8px', overflow: 'hidden' }}>
+        <div style={{ height: '4px', background: 'rgba(var(--c-text-rgb),0.1)', borderRadius: '2px', marginTop: '8px', overflow: 'hidden' }}>
           <div style={{ width: '94%', height: '100%', background: 'linear-gradient(90deg, #00E676, #00D9FF)', borderRadius: '2px' }} />
         </div>
       </motion.div>
@@ -364,12 +367,13 @@ export default function Hero() {
         initial="hidden"
         animate="visible"
         variants={statVariants}
+        className="rsp-hide-mobile"
         style={{
           position: 'absolute',
           bottom: '18%',
           right: '5%',
           zIndex: 6,
-          background: 'rgba(255,255,255,0.06)',
+          background: 'rgba(var(--c-text-rgb),0.06)',
           border: '1px solid rgba(0,217,255,0.15)',
           borderRadius: '16px',
           backdropFilter: 'blur(20px)',
@@ -379,7 +383,7 @@ export default function Hero() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
           <Clock size={10} color="#00D9FF" />
-          <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)', letterSpacing: '2px', textTransform: 'uppercase' }}>COMMUTE SAVED</span>
+          <span style={{ fontSize: '10px', color: 'rgba(var(--c-text-rgb),0.5)', fontFamily: 'var(--font-body)', letterSpacing: '2px', textTransform: 'uppercase' }}>COMMUTE SAVED</span>
         </div>
         <div style={{ fontSize: '36px', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#00D9FF', lineHeight: 1 }}>34 min</div>
         <div style={{ fontSize: '11px', color: '#00E676', marginTop: '4px', fontFamily: 'var(--font-body)' }}>per commuter avg</div>

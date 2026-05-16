@@ -2,42 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========================
-   CITYNETRA DESIGN SYSTEM
-   ======================== */
+/* ============================================================
+   CITYNETRA DESIGN SYSTEM — Dark Cyberpunk + Light Premium
+   Theme switching is driven by `data-theme` attribute on <html>
+   ============================================================ */
 
-:root {
+:root,
+[data-theme="dark"] {
+  /* --- Brand semantic colors (constant across themes) --- */
   --primary: #00D9FF;
   --accent: #7B61FF;
   --danger: #FF4D6D;
   --success: #00E676;
-  --bg: #020817;
-  --surface: rgba(255, 255, 255, 0.06);
-  --surface-hi: rgba(255, 255, 255, 0.10);
-  --border: rgba(0, 217, 255, 0.15);
-  --border-hi: rgba(0, 217, 255, 0.4);
+  --warning: #FFAA00;
+
+  /* --- Backgrounds --- */
+  --bg-page: #020817;
+  --bg-page-rgb: 2, 8, 23;
+  --bg-deep: #071426;
+  --bg-deep-rgb: 7, 20, 38;
+
+  /* --- Text base (used through rgba(var(--c-text-rgb), x)) --- */
+  --c-text: #ffffff;
+  --c-text-rgb: 255, 255, 255;
+  --c-text-strong: #ffffff;
+
+  /* --- Glass / borders --- */
+  --border-primary: rgba(0, 217, 255, 0.15);
+  --border-primary-hi: rgba(0, 217, 255, 0.4);
+  --shadow-glow: 0 0 40px rgba(0, 217, 255, 0.08);
+
+  /* --- Map tile filter — keeps dark tiles dark --- */
+  --map-tile-filter: brightness(0.85) saturate(1.2);
+  --map-attrib-bg: rgba(2, 8, 23, 0.8);
+
+  /* --- Cursor --- */
+  --cursor-color: #00D9FF;
+
+  /* --- Font --- */
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Outfit', sans-serif;
 
-  /* Easing */
+  /* --- Easing --- */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Rain overlay color (matches primary in dark) --- */
+  --rain-color: 0, 217, 255;
+}
+
+[data-theme="light"] {
+  /* Keep brand colors but slightly deepen for contrast on white */
+  --primary: #0095C7;
+  --accent: #5A3FE0;
+  --danger: #E63057;
+  --success: #00A84C;
+  --warning: #D88200;
+
+  --bg-page: #f4f7fb;
+  --bg-page-rgb: 244, 247, 251;
+  --bg-deep: #e3ecf6;
+  --bg-deep-rgb: 227, 236, 246;
+
+  --c-text: #0a1628;
+  --c-text-rgb: 10, 22, 40;
+  --c-text-strong: #050b16;
+
+  --border-primary: rgba(0, 149, 199, 0.22);
+  --border-primary-hi: rgba(0, 149, 199, 0.55);
+  --shadow-glow: 0 8px 40px rgba(15, 30, 60, 0.08);
+
+  /* Light tiles for Leaflet in light mode */
+  --map-tile-filter: none;
+  --map-attrib-bg: rgba(255, 255, 255, 0.85);
+
+  --cursor-color: #0095C7;
+
+  --rain-color: 0, 149, 199;
 }
 
 /* ============ RESET & BASE ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background-color: var(--bg);
-  color: white;
+  background-color: var(--bg-page);
+  color: var(--c-text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   cursor: none;
+  transition: background-color 400ms var(--ease-expo), color 400ms var(--ease-expo);
+}
+
+/* Hide custom cursor on touch / small devices for native feel */
+@media (max-width: 1024px), (hover: none) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none !important; }
 }
 
 /* ============ CUSTOM CURSOR ============ */
@@ -45,20 +107,21 @@ body {
   position: fixed;
   width: 8px;
   height: 8px;
-  background: #00D9FF;
+  background: var(--cursor-color);
   border-radius: 50%;
   pointer-events: none;
   z-index: 99999;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
-  transition: transform 80ms ease;
+  box-shadow: 0 0 10px var(--cursor-color);
+  transition: transform 80ms ease, background 300ms ease;
 }
 
 .cursor-ring {
   position: fixed;
   width: 24px;
   height: 24px;
-  border: 1.5px solid rgba(0, 217, 255, 0.5);
+  border: 1.5px solid var(--cursor-color);
+  opacity: 0.5;
   border-radius: 50%;
   pointer-events: none;
   z-index: 99998;
@@ -67,17 +130,17 @@ body {
 
 /* ============ GLASS CARD ============ */
 .glass-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: rgba(var(--c-text-rgb), 0.06);
+  border: 1px solid var(--border-primary);
   border-radius: 16px;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(var(--bg-page-rgb), 0.4), inset 0 1px 0 rgba(var(--c-text-rgb), 0.08);
   transition: all 300ms var(--ease-expo);
 }
 
 .glass-card:hover {
-  border-color: var(--border-hi);
+  border-color: var(--border-primary-hi);
   transform: translateY(-2px);
   box-shadow:
     0 0 20px rgba(0, 217, 255, 0.35),
@@ -92,9 +155,7 @@ body {
 }
 
 /* ============ NAV LINK HOVER ============ */
-.nav-link-btn:hover {
-  color: #00D9FF !important;
-}
+.nav-link-btn:hover { color: var(--primary) !important; }
 
 .nav-link-btn::after {
   content: '';
@@ -103,13 +164,11 @@ body {
   left: 0;
   width: 0;
   height: 1px;
-  background: #00D9FF;
+  background: var(--primary);
   transition: width 200ms ease;
 }
 
-.nav-link-btn:hover::after {
-  width: 100%;
-}
+.nav-link-btn:hover::after { width: 100%; }
 
 /* ============ HERO GRID ============ */
 .hero-grid {
@@ -118,6 +177,12 @@ body {
     linear-gradient(90deg, rgba(0, 217, 255, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
   overflow: hidden;
+}
+
+[data-theme="light"] .hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 149, 199, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 149, 199, 0.08) 1px, transparent 1px);
 }
 
 .grid-inner {
@@ -130,43 +195,42 @@ body {
   background-size: 40px 40px;
 }
 
+[data-theme="light"] .grid-inner {
+  background-image:
+    linear-gradient(rgba(0, 149, 199, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 149, 199, 0.08) 1px, transparent 1px);
+}
+
 /* ============ SELECT DROPDOWN ============ */
 select option {
-  background: #071426;
-  color: white;
+  background: var(--bg-deep);
+  color: var(--c-text);
 }
 
 /* ============ LEAFLET OVERRIDES ============ */
-.leaflet-container {
-  background: #020817;
-}
-
-.leaflet-tile-pane {
-  filter: brightness(0.85) saturate(1.2);
-}
+.leaflet-container { background: var(--bg-page); }
+.leaflet-tile-pane { filter: var(--map-tile-filter); }
 
 .leaflet-control-attribution {
-  background: rgba(2, 8, 23, 0.8) !important;
-  color: rgba(255, 255, 255, 0.3) !important;
+  background: var(--map-attrib-bg) !important;
+  color: rgba(var(--c-text-rgb), 0.4) !important;
   font-size: 10px !important;
 }
 
 .leaflet-popup-content-wrapper {
-  background: rgba(7, 20, 38, 0.95) !important;
+  background: rgba(var(--bg-deep-rgb), 0.95) !important;
   border: 1px solid rgba(0, 217, 255, 0.3) !important;
-  color: white !important;
+  color: var(--c-text) !important;
   border-radius: 8px !important;
   backdrop-filter: blur(10px) !important;
 }
 
-.leaflet-popup-tip {
-  background: rgba(7, 20, 38, 0.95) !important;
-}
+.leaflet-popup-tip { background: rgba(var(--bg-deep-rgb), 0.95) !important; }
 
 .leaflet-tooltip {
-  background: rgba(7, 20, 38, 0.95) !important;
+  background: rgba(var(--bg-deep-rgb), 0.95) !important;
   border: 1px solid rgba(0, 217, 255, 0.3) !important;
-  color: white !important;
+  color: var(--c-text) !important;
   border-radius: 6px !important;
   font-family: var(--font-body) !important;
   font-size: 11px !important;
@@ -174,8 +238,35 @@ select option {
   white-space: nowrap !important;
 }
 
-.leaflet-tooltip::before {
-  border-top-color: rgba(0, 217, 255, 0.3) !important;
+.leaflet-tooltip::before { border-top-color: rgba(0, 217, 255, 0.3) !important; }
+
+/* Position the map wrapper relative so the rain overlay can sit on top */
+.map-shell { position: relative; overflow: hidden; }
+
+/* ============ RAIN OVERLAY (reusable over maps + hero) ============ */
+.rain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 500;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .rain-overlay { mix-blend-mode: multiply; opacity: 0.85; }
+
+[data-theme="light"] .rain-overlay .drop {
+  background: linear-gradient(180deg, transparent, rgba(var(--rain-color), 0.85));
+  width: 1.5px;
+}
+
+.rain-overlay .drop {
+  position: absolute;
+  top: -30px;
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(180deg, transparent, rgba(var(--rain-color), 0.6));
+  animation: rain-fall var(--dur, 0.9s) linear var(--delay, 0s) infinite;
 }
 
 /* ============ KEYFRAMES ============ */
@@ -185,14 +276,13 @@ select option {
 }
 
 @keyframes rain-fall {
-  from {
-    transform: translateY(-20px);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
+  from { transform: translateY(-20px); opacity: 1; }
+  to { transform: translateY(120vh); opacity: 0; }
+}
+
+@keyframes rain-fall-short {
+  from { transform: translateY(-20px); opacity: 1; }
+  to { transform: translateY(600px); opacity: 0; }
 }
 
 @keyframes grid-move {
@@ -237,12 +327,50 @@ select option {
 
 /* ============ SCROLLBAR ============ */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #020817; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
 ::-webkit-scrollbar-thumb { background: rgba(0, 217, 255, 0.3); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(0, 217, 255, 0.5); }
 
 /* ============ SELECTION ============ */
-::selection { background: rgba(0, 217, 255, 0.2); color: white; }
+::selection { background: rgba(0, 217, 255, 0.2); color: var(--c-text); }
 
 /* ============ GLOBAL TRANSITION ============ */
 a, button { transition: opacity 150ms, color 150ms, background 150ms, border-color 150ms; }
+
+/* ============================================================
+   RESPONSIVE UTILITY CLASSES
+   Used to override inline grid/flex layouts on smaller screens.
+   `!important` is required to beat inline style.
+   ============================================================ */
+
+/* Tablet & below */
+@media (max-width: 1024px) {
+  .rsp-section { padding: 72px 18px !important; }
+  .rsp-grid-2col,
+  .rsp-grid-3col,
+  .rsp-grid-4col { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .rsp-section { padding: 56px 14px !important; }
+  .rsp-grid-2col,
+  .rsp-grid-side { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .rsp-grid-3col { grid-template-columns: 1fr 1fr !important; }
+  .rsp-grid-4col { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .rsp-form-row { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .rsp-flex-col { flex-direction: column !important; align-items: stretch !important; gap: 16px !important; }
+  .rsp-hide-mobile { display: none !important; }
+  .rsp-show-mobile { display: flex !important; }
+  .rsp-map { height: 360px !important; }
+  .rsp-feed { height: 480px !important; }
+  .rsp-phone-row { gap: 28px !important; }
+  .rsp-phone-row > * { transform: rotate(0deg) !important; }
+  .rsp-text-center-mobile { text-align: center !important; }
+
+  /* Reduce floating widgets on hero on mobile */
+  .rsp-hero-stat { display: none !important; }
+  .rsp-hero-stat-keep { position: relative !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; margin: 8px !important; }
+}
+
+.rsp-show-mobile { display: none; }

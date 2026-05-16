@@ -3,6 +3,9 @@ import { MapContainer, TileLayer, Polygon, Polyline } from 'react-leaflet';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, Shield, Phone, Siren, Droplets, Activity } from 'lucide-react';
 import { FLOOD_ZONES, WEATHER_DATA } from '../data/mumbaiData';
+import { useTheme } from '../hooks/useTheme';
+import { useViewport } from '../hooks/useViewport';
+import RainOverlay from './RainOverlay';
 
 const SEVERITY_COLORS = { CRITICAL: '#FF4D6D', HIGH: '#FF8C00', MODERATE: '#FFAA00' };
 
@@ -18,6 +21,11 @@ export default function FloodIntelligence() {
   const [severity, setSeverity] = useState(67);
   const [alertText, setAlertText] = useState('');
   const [pulseActive, setPulseActive] = useState(false);
+  const { theme } = useTheme();
+  const { isMobile } = useViewport();
+  const tileUrl = theme === 'light'
+    ? 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+    : 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -39,7 +47,8 @@ export default function FloodIntelligence() {
     <section
       id="flood-intel"
       data-testid="flood-intelligence-section"
-      style={{ background: 'linear-gradient(180deg, #020817 0%, #0a0510 100%)', padding: '100px 24px' }}
+      className="rsp-section"
+      style={{ background: 'linear-gradient(180deg, var(--bg-page) 0%, #0a0510 100%)', padding: '100px 24px' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <motion.div
@@ -53,27 +62,29 @@ export default function FloodIntelligence() {
             EMERGENCY SYSTEMS ACTIVE
           </div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, margin: 0 }}>
-            <span style={{ color: 'white' }}>Flood & </span>
+            <span style={{ color: 'var(--c-text)' }}>Flood & </span>
             <span style={{ color: '#FF4D6D' }}>Emergency Intelligence</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
+          <p style={{ color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
             AI-powered flood prediction with real-time Mithi River sensor integration and safe route computation
           </p>
         </motion.div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 400px', gap: '24px' }}>
+        <div className="rsp-grid-side" style={{ display: 'grid', gridTemplateColumns: '1fr 400px', gap: '24px' }}>
           {/* Map */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="map-shell rsp-map"
             style={{
               borderRadius: '16px',
               overflow: 'hidden',
               border: '1px solid rgba(255,77,109,0.2)',
               height: '560px',
               boxShadow: '0 0 40px rgba(255,77,109,0.08)',
+              position: 'relative',
             }}
           >
             <MapContainer
@@ -84,7 +95,7 @@ export default function FloodIntelligence() {
             >
               <TileLayer
                 attribution='&copy; CartoDB'
-                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                url={tileUrl}
               />
               {FLOOD_ZONES.map((zone, i) => (
                 <Polygon
@@ -111,6 +122,7 @@ export default function FloodIntelligence() {
                 />
               )}
             </MapContainer>
+            <RainOverlay count={isMobile ? 30 : 90} intense />
           </motion.div>
 
           {/* Alert Dashboard */}
@@ -139,7 +151,7 @@ export default function FloodIntelligence() {
                   <div style={{ fontSize: '16px', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#FF4D6D' }}>
                     FLOOD ALERT · ORANGE
                   </div>
-                  <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-body)' }}>
+                  <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.4)', fontFamily: 'var(--font-body)' }}>
                     5 zones at elevated risk · AI confidence 94%
                   </div>
                 </div>
@@ -150,17 +162,17 @@ export default function FloodIntelligence() {
             <div
               data-testid="severity-meter"
               style={{
-                background: 'rgba(255,255,255,0.04)',
+                background: 'rgba(var(--c-text-rgb),0.04)',
                 border: '1px solid rgba(0,217,255,0.12)',
                 borderRadius: '12px',
                 padding: '16px',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)' }}>FLOOD SEVERITY INDEX</span>
+                <span style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)' }}>FLOOD SEVERITY INDEX</span>
                 <span style={{ fontSize: '16px', fontFamily: 'var(--font-display)', fontWeight: 700, color: sevColor }}>{Math.round(severity)}/100</span>
               </div>
-              <div style={{ height: '8px', background: 'rgba(255,255,255,0.08)', borderRadius: '4px', overflow: 'hidden' }}>
+              <div style={{ height: '8px', background: 'rgba(var(--c-text-rgb),0.08)', borderRadius: '4px', overflow: 'hidden' }}>
                 <div style={{
                   width: `${severity}%`,
                   height: '100%',
@@ -197,8 +209,8 @@ export default function FloodIntelligence() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '13px', fontFamily: 'var(--font-body)', fontWeight: 600, color: 'white', marginBottom: '2px' }}>{zone.name}</div>
-                  <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-body)' }}>{zone.waterLevel}</div>
+                  <div style={{ fontSize: '13px', fontFamily: 'var(--font-body)', fontWeight: 600, color: 'var(--c-text)', marginBottom: '2px' }}>{zone.name}</div>
+                  <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.4)', fontFamily: 'var(--font-body)' }}>{zone.waterLevel}</div>
                 </div>
                 <div style={{
                   fontSize: '10px',
@@ -312,7 +324,7 @@ export default function FloodIntelligence() {
                 { label: 'Visibility', value: `${WEATHER_DATA.visibility} km` },
               ].map(({ label, value }) => (
                 <div key={label}>
-                  <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-body)', textTransform: 'uppercase', letterSpacing: '1px' }}>{label}</div>
+                  <div style={{ fontSize: '10px', color: 'rgba(var(--c-text-rgb),0.35)', fontFamily: 'var(--font-body)', textTransform: 'uppercase', letterSpacing: '1px' }}>{label}</div>
                   <div style={{ fontSize: '13px', color: '#00D9FF', fontFamily: 'var(--font-display)', fontWeight: 600 }}>{value}</div>
                 </div>
               ))}

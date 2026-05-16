@@ -5,6 +5,9 @@ import { motion } from 'framer-motion';
 import { useLiveMetrics } from '../hooks/useLiveMetrics';
 import { MAP_MARKERS } from '../data/mumbaiData';
 import { Droplets, RefreshCw } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
+import { useViewport } from '../hooks/useViewport';
+import RainOverlay from './RainOverlay';
 
 const createPulseIcon = (color, pulseColor) => L.divIcon({
   className: '',
@@ -46,6 +49,11 @@ const LiveMarkers = memo(() => {
 export default function CityPulse() {
   const metrics = useLiveMetrics();
   const [seconds, setSeconds] = useState(2);
+  const { theme } = useTheme();
+  const { isMobile } = useViewport();
+  const tileUrl = theme === 'light'
+    ? 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+    : 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 
   useEffect(() => {
     const t = setInterval(() => setSeconds(s => s >= 5 ? 2 : s + 1), 1000);
@@ -64,7 +72,8 @@ export default function CityPulse() {
     <section
       id="city-pulse"
       data-testid="city-pulse-section"
-      style={{ background: 'linear-gradient(180deg, #020817 0%, #071426 50%, #020817 100%)', padding: '100px 24px' }}
+      className="rsp-section"
+      style={{ background: 'linear-gradient(180deg, var(--bg-page) 0%, var(--bg-deep) 50%, var(--bg-page) 100%)', padding: '100px 24px' }}
     >
       <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
         <motion.div
@@ -75,22 +84,23 @@ export default function CityPulse() {
           style={{ textAlign: 'center', marginBottom: '60px' }}
         >
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 600, margin: 0 }}>
-            <span style={{ color: 'white' }}>Mumbai at a Glance · </span>
+            <span style={{ color: 'var(--c-text)' }}>Mumbai at a Glance · </span>
             <span style={{ color: '#00D9FF' }}>Live Intelligence Feed</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
+          <p style={{ color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)', marginTop: '12px' }}>
             Real-time AI monitoring across {metrics.vehiclesMonitored.toLocaleString()}+ tracked vehicles and 7 flood sensors
           </p>
         </motion.div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '24px', alignItems: 'start' }}>
+        <div className="rsp-grid-side" style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '24px', alignItems: 'start' }}>
           {/* Map */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(0,217,255,0.15)', boxShadow: '0 0 40px rgba(0,217,255,0.08)', height: '520px' }}
+            className="map-shell rsp-map"
+            style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border-primary)', boxShadow: 'var(--shadow-glow)', height: '520px', position: 'relative' }}
           >
             <MapContainer
               center={[19.0760, 72.8777]}
@@ -98,13 +108,14 @@ export default function CityPulse() {
               style={{ height: '100%', width: '100%' }}
               zoomControl={false}
             >
-              <TileLayer attribution='&copy; CartoDB' url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
+              <TileLayer attribution='&copy; CartoDB' url={tileUrl} />
               <LiveMarkers />
               <Polyline
                 positions={[[19.0178, 72.8478], [19.0665, 72.8680]]}
                 pathOptions={{ color: '#00D9FF', weight: 3, opacity: 0.7, dashArray: '8 4' }}
               />
             </MapContainer>
+            <RainOverlay count={isMobile ? 30 : 70} />
           </motion.div>
 
           {/* Metrics Panel */}
@@ -118,12 +129,12 @@ export default function CityPulse() {
             <motion.div
               variants={cardVariants}
               data-testid="ai-risk-score"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(0,217,255,0.15)', borderRadius: '12px', padding: '20px', backdropFilter: 'blur(20px)' }}
+              style={{ background: 'rgba(var(--c-text-rgb),0.06)', border: '1px solid rgba(0,217,255,0.15)', borderRadius: '12px', padding: '20px', backdropFilter: 'blur(20px)' }}
             >
-              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '8px' }}>AI RISK SCORE</div>
+              <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '8px' }}>AI RISK SCORE</div>
               <div style={{ fontSize: '52px', fontFamily: 'var(--font-display)', fontWeight: 700, color: riskColor, lineHeight: 1 }}>{riskScore}</div>
-              <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-body)', marginTop: '4px' }}>Urban stress index</div>
-              <div style={{ height: '4px', background: 'rgba(255,255,255,0.1)', borderRadius: '2px', marginTop: '12px' }}>
+              <div style={{ fontSize: '12px', color: 'rgba(var(--c-text-rgb),0.4)', fontFamily: 'var(--font-body)', marginTop: '4px' }}>Urban stress index</div>
+              <div style={{ height: '4px', background: 'rgba(var(--c-text-rgb),0.1)', borderRadius: '2px', marginTop: '12px' }}>
                 <div style={{ width: `${riskScore}%`, height: '100%', background: `linear-gradient(90deg, ${riskColor}, #FF4D6D)`, borderRadius: '2px', transition: 'width 1s ease' }} />
               </div>
             </motion.div>
@@ -131,18 +142,18 @@ export default function CityPulse() {
             <motion.div
               variants={cardVariants}
               data-testid="active-alerts"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(0,217,255,0.15)', borderRadius: '12px', padding: '16px', backdropFilter: 'blur(20px)' }}
+              style={{ background: 'rgba(var(--c-text-rgb),0.06)', border: '1px solid rgba(0,217,255,0.15)', borderRadius: '12px', padding: '16px', backdropFilter: 'blur(20px)' }}
             >
-              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '8px' }}>ACTIVE ALERTS</div>
+              <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '8px' }}>ACTIVE ALERTS</div>
               <div style={{ fontSize: '20px', fontFamily: 'var(--font-display)', fontWeight: 700, color: '#FF4D6D', marginBottom: '10px' }}>{metrics.activeAlerts} Zones Affected</div>
               {[
                 { label: 'Flood Warning · Hindmata', sev: 'CRITICAL', color: '#FF4D6D' },
                 { label: 'Congestion · BKC Junction', sev: 'HIGH', color: '#FFAA00' },
                 { label: 'Crowd · Andheri Station', sev: 'HIGH', color: '#FFAA00' },
               ].map((a, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 0', borderTop: '1px solid rgba(var(--c-text-rgb),0.05)' }}>
                   <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: a.color, flexShrink: 0 }} />
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)', fontFamily: 'var(--font-body)', flex: 1 }}>{a.label}</span>
+                  <span style={{ fontSize: '12px', color: 'rgba(var(--c-text-rgb),0.7)', fontFamily: 'var(--font-body)', flex: 1 }}>{a.label}</span>
                   <span style={{ fontSize: '10px', color: a.color, fontFamily: 'var(--font-body)', fontWeight: 600 }}>{a.sev}</span>
                 </div>
               ))}
@@ -151,9 +162,9 @@ export default function CityPulse() {
             <motion.div
               variants={cardVariants}
               data-testid="smart-recommendations"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(0,217,255,0.15)', borderRadius: '12px', padding: '16px', backdropFilter: 'blur(20px)' }}
+              style={{ background: 'rgba(var(--c-text-rgb),0.06)', border: '1px solid rgba(0,217,255,0.15)', borderRadius: '12px', padding: '16px', backdropFilter: 'blur(20px)' }}
             >
-              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '10px' }}>SMART RECOMMENDATIONS</div>
+              <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.5)', letterSpacing: '1.5px', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: '10px' }}>SMART RECOMMENDATIONS</div>
               {[
                 'Use Metro Line 2A — 19 min faster than WEH',
                 'Avoid Hindmata underpass until 20:30',
@@ -161,7 +172,7 @@ export default function CityPulse() {
               ].map((tip, i) => (
                 <div key={i} style={{ display: 'flex', gap: '8px', padding: '5px 0', alignItems: 'flex-start' }}>
                   <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00D9FF', flexShrink: 0, marginTop: '5px' }} />
-                  <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.65)', fontFamily: 'var(--font-body)', lineHeight: 1.4 }}>{tip}</span>
+                  <span style={{ fontSize: '12px', color: 'rgba(var(--c-text-rgb),0.65)', fontFamily: 'var(--font-body)', lineHeight: 1.4 }}>{tip}</span>
                 </div>
               ))}
             </motion.div>
@@ -174,13 +185,13 @@ export default function CityPulse() {
               <Droplets size={20} color="#00D9FF" />
               <div>
                 <div style={{ fontSize: '13px', fontFamily: 'var(--font-display)', fontWeight: 600, color: '#00D9FF' }}>Monsoon Warning · {metrics.rainIntensity}mm</div>
-                <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)' }}>expected accumulation next 3 hrs</div>
+                <div style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.45)', fontFamily: 'var(--font-body)' }}>expected accumulation next 3 hrs</div>
               </div>
             </motion.div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'flex-end' }}>
               <RefreshCw size={12} color="rgba(0,217,255,0.6)" style={{ animation: 'spin 2s linear infinite' }} />
-              <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-body)' }}>Last updated {seconds}s ago</span>
+              <span style={{ fontSize: '11px', color: 'rgba(var(--c-text-rgb),0.3)', fontFamily: 'var(--font-body)' }}>Last updated {seconds}s ago</span>
             </div>
           </motion.div>
         </div>
