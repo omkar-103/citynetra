@@ -54,6 +54,19 @@ export const AI_INSIGHTS = [
   "CRITICAL: BKC zone at maximum congestion threshold (97th percentile). Simultaneous office egress from 3 major corporate campuses detected. Probability of gridlock in 18 minutes: 82%. Immediate rerouting via Eastern Freeway strongly recommended.",
   "Extreme congestion event in progress. BKC-Dharavi-Sion triangle showing cascading congestion propagation. AI emergency routing active — diverting 1,247 vehicles via Mahim Causeway and Eastern Freeway alternate corridors.",
   "EMERGENCY LEVEL congestion across central Mumbai. Multiple arterial failures detected. AI Safe Route Protocol activated — all available alternate corridors computed and displayed. Expected clearance time: 47 minutes from activation.",
+  "Powai-BKC tech corridor traffic intelligence: Hiranandani peak egress detected 22 minutes ahead of baseline. 847 vehicle surge modelled on Saki Vihar Road. Recommended departure at 17:23 avoids 41-minute delay window beginning 17:45.",
+  "Marine Drive and Nariman Point corridor operating at 34% capacity — optimal for scenic south Mumbai commute. Attributed to ongoing MMRDA construction diverting traffic to Pedder Road. Window closes approximately 19:30.",
+  "Smart parking intelligence: 76 available MCGM spaces near CST within 400m radius. Street parking demand index: 94 (near-full). Recommending pre-booking at Chatrapati Shivaji Marg multilevel — 12 minutes walk to destination, 23% cost saving.",
+  "Real-time air quality index near Vikhroli industrial zone: 147 AQI (Moderate). Combined with current heat index of 36°C, recommend enclosed transit options. AC local train via Kurla-Thane corridor reduces heat exposure by 94%.",
+  "Crowd density neural model predicts 91% probability of Andheri station overcrowding between 18:42–19:15 based on: office shift patterns (8,400 workers), BEST bus clustering, and auto-rickshaw queue buildup at western entrance.",
+  "Eastern Freeway showing rare zero-congestion window: 100% lanes clear, 58 km/h average speed. Anomaly cross-referenced with IPL match diversion drawing 40% of central Mumbai traffic toward Wankhede. Window expected until 22:15.",
+  "Mulund-Airoli bridge capacity utilisation at 23% — significantly below baseline for this time window. Recommended for Thane-to-BKC commuters as alternate to congested LBS Marg. Saves 27 minutes, 94% confidence.",
+  "Colaba to Andheri night commute analysis: Coastal Road showing 18 km/h average — 3x faster than Western Express Highway at current load. AI recommends coastal routing for all South-to-North night journeys until 01:00.",
+  "CST area pedestrian density at 78th percentile. Combined foot traffic and 3 concurrent BEST bus arrivals creating platform approach gridlock. Delay of 8 minutes before boarding recommended. Use Gates 4-6 for faster access.",
+  "Versova-Andheri-Ghatkopar Metro Line 1 showing 94% seat occupancy across last 4 services. AI predicts 6-minute wait at Andheri interchange if arriving after 18:30. Pre-positioning at Chakala junction saves 11 minutes total.",
+  "Thane-CST Harbour Line disrupted due to track maintenance at Wadala Road. 19-minute delay cascading across 8 downstream stations. AI recalculated routes for 1,840 affected passengers. BEST route 340 + Metro serves 73% of affected demand.",
+  "Dharavi junction vehicle classification data shows 62% increase in two-wheeler density versus baseline. Micro-congestion pattern consistent with monsoon avoidance behavior. Pedestrian bridge at 90th Street recommended for last-mile connectivity.",
+  "Juhu Beach approach roads showing elevated tourist traffic density — 44% above weekend baseline attributed to low tide advisory. Versova link road clear. AI rerouting of 340 Ola/Uber vehicles already active, reducing estimated wait from 18 to 7 minutes.",
 ];
 
 export const ALERT_TYPES = [

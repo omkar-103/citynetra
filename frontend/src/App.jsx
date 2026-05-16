@@ -6,6 +6,9 @@ import CityPulse from './components/CityPulse';
 import CommutePredictor from './components/CommutePredictor';
 import DigitalTwin from './components/DigitalTwin';
 import FloodIntelligence from './components/FloodIntelligence';
+import CommunityFeed from './components/CommunityFeed';
+import SustainabilityDashboard from './components/SustainabilityDashboard';
+import AppShowcase from './components/AppShowcase';
 
 function CustomCursor() {
   const dotRef = useRef(null);
@@ -124,6 +127,9 @@ function App() {
       <CommutePredictor />
       <DigitalTwin />
       <FloodIntelligence />
+      <CommunityFeed />
+      <SustainabilityDashboard />
+      <AppShowcase />
       <Footer />
     </div>
   );

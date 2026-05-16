@@ -10,10 +10,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = ['City Pulse', 'AI Predictor', 'Digital Twin', 'Flood Intel'];
+  const navLinks = ['City Pulse', 'AI Predictor', 'Digital Twin', 'Flood Intel', 'Community', 'Sustainability'];
 
   const scrollTo = (id) => {
-    const el = document.getElementById(id);
+    const map = {
+      'city pulse': 'city-pulse',
+      'ai predictor': 'ai-predictor',
+      'digital twin': 'digital-twin',
+      'flood intel': 'flood-intel',
+      'community': 'community-pulse',
+      'sustainability': 'sustainability',
+    };
+    const el = document.getElementById(map[id.toLowerCase()] || id.toLowerCase().replace(' ', '-'));
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
