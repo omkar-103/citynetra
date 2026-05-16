@@ -1,0 +1,116 @@
+{
+  "theme": "DARK",
+  "archetype": "7 (Electric & Neon / Control Room)",
+  "global_rules": {
+    "framework": "React + Vite",
+    "styling": "Tailwind CSS + Custom CSS Variables",
+    "testing": "All interactive elements MUST have data-testid attributes"
+  },
+  "colors": {
+    "primary": "#00D9FF",
+    "accent": "#7B61FF",
+    "danger": "#FF4D6D",
+    "success": "#00E676",
+    "bg": "#020817",
+    "surface": "rgba(255,255,255,0.06)",
+    "border": "rgba(0,217,255,0.15)",
+    "border_hi": "rgba(0,217,255,0.4)"
+  },
+  "typography": {
+    "headings": {
+      "family": "Space Grotesk, sans-serif",
+      "weights": ["400", "700"],
+      "usage": "H1-H6, key metric numbers, strict tracking-tighter"
+    },
+    "body": {
+      "family": "Outfit, sans-serif",
+      "weights": ["300", "400", "500"],
+      "usage": "Paragraphs, labels, small UI text"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-7xl tracking-tighter font-bold",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base leading-relaxed text-gray-300",
+      "labels": "text-xs uppercase tracking-widest text-[#00D9FF]/80 font-medium"
+    }
+  },
+  "surface_strategy": {
+    "glassmorphism": {
+      "bg": "bg-[#ffffff0f]",
+      "blur": "backdrop-blur-xl",
+      "border": "border border-[rgba(0,217,255,0.15)]",
+      "hover": "hover:bg-[#ffffff1a] hover:border-[rgba(0,217,255,0.4)] transition-all duration-300",
+      "shadow": "shadow-[0_0_15px_rgba(0,217,255,0.05)]",
+      "radius": "rounded-lg"
+    }
+  },
+  "layout_protocol": {
+    "spacing": "Generous container padding (p-6 to p-12) coupled with tight internal bento grid gaps (gap-4 or gap-6).",
+    "grid_mode": "Control Room Grid (Dense, sharp corners or max 8px radius for a technical look).",
+    "alignment": "Strict left-alignment for data/dense text. Hero can be asymmetrical. No generic centering."
+  },
+  "components_strategy": {
+    "buttons": "Sharp edges (rounded-md), 1px cyan border, hover state triggers inset cyan glow. bg-transparent by default. Use primary text color.",
+    "cards": "Glassmorphism base, strictly rectangular or rounded-md (max 8px). Must have internal p-6 padding.",
+    "maps": "React Leaflet using CartoDB Dark Matter tiles (https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png) to match the dark UI. Do not use default OSM tiles.",
+    "charts": "Recharts with transparent backgrounds, cyan/violet glowing lines, no standard axes (minimalist grid)."
+  },
+  "sections_breakdown": {
+    "navbar": {
+      "design": "Crystal Glass sticky header. backdrop-blur-2xl, bg-[#020817]/80, border-b border-[rgba(0,217,255,0.15)]. Z-index 50.",
+      "layout": "Logo left (Space Grotesk), Links center (Outfit text-sm uppercase text-gray-300), Primary CTA right."
+    },
+    "hero": {
+      "design": "100vh absolute immersive section. Abstract background behind content. GSAP particles floating.",
+      "layout": "Asymmetrical. Left: Massive H1 (Space Grotesk) + AI predictive summary (Outfit). Right/Background: WebGL/Canvas or glowing image asset. Max overlay opacity: bg-[#020817]/60.",
+      "image_asset": "https://static.prod-images.emergentagent.com/jobs/9b89dd0b-8fa1-4714-a26d-788787b17ec8/images/85924bacf0a1de1b9b580127899009d6d0b6e8facc23a21a30dcdb08c19e6571.png"
+    },
+    "city_pulse": {
+      "design": "Bento grid (Control Room mode). Left 2 columns: Leaflet Map (Dark theme). Right 1 column: Stacked metric cards (Air Quality, Traffic Velocity, Grid Load).",
+      "colors": "Metrics use Success (#00E676) and Danger (#FF4D6D) dynamically based on simulated data."
+    },
+    "commute_predictor": {
+      "design": "Interactive AI Form + Chart. Side-by-side or stacked bento layout.",
+      "layout": "Input: Origin/Dest + Time (glassmorphism inputs). Output: ETA with probability bands and route recommendations. Emphasize Accent color (#7B61FF) here to distinguish AI from generic data."
+    },
+    "digital_twin": {
+      "design": "Full width HTML5 Canvas block. Simulating nodes/connections.",
+      "layout": "1px cyan border container. The canvas should render animated nodes connected by lines, representing city IoT endpoints. Glow effects on nodes."
+    },
+    "flood_intelligence": {
+      "design": "High-alert aesthetic. Use Danger (#FF4D6D) for borders and active zones.",
+      "layout": "Leaflet map showing affected zones (red polygons) alongside a scrolling 'Live Alert Feed' list on the right."
+    },
+    "footer": {
+      "design": "Massive py-20 spacing. Subdued text, structural 1px border grid, logo in massive text."
+    }
+  },
+  "motion_and_interactions": {
+    "micro": "Hover states on cards translate-y-[-2px] and increase border opacity to 0.4.",
+    "page": "Framer Motion 'whileInView' to fade in/slide up bento boxes sequentially. GSAP for complex timeline/particle effects if needed."
+  },
+  "image_urls": [
+    {
+      "name": "Mumbai Digital Twin Hero",
+      "url": "https://static.prod-images.emergentagent.com/jobs/9b89dd0b-8fa1-4714-a26d-788787b17ec8/images/85924bacf0a1de1b9b580127899009d6d0b6e8facc23a21a30dcdb08c19e6571.png",
+      "category": "hero_background_or_showcase",
+      "description": "Primary high-fidelity 3D map representation. Use in Hero section or Digital Twin section as a backdrop."
+    },
+    {
+      "name": "Abstract Cyber Grid",
+      "url": "https://static.prod-images.emergentagent.com/jobs/9b89dd0b-8fa1-4714-a26d-788787b17ec8/images/d66f1d33a5020778b7ae71840488590ebdf173881d6bb973cf1edb0e5908cde8.png",
+      "category": "section_background_texture",
+      "description": "Subtle texture to be used behind bento grids or as a global site background with low opacity."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Strictly inject Google Fonts via CDN in index.html for Space Grotesk and Outfit.",
+    "Map the EXACT CSS variables provided in the prompt to tailwind.config.js (e.g. colors.primary, colors.bg).",
+    "Ensure all glassmorphism uses tailwind backdrop-blur combined with rgba surfaces (--surface, --border).",
+    "Install 'leaflet', 'react-leaflet', 'framer-motion', and 'lucide-react'. Map tiles MUST use 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' to prevent breaking the dark aesthetic.",
+    "Use framer-motion for bento box entry animations.",
+    "Do not build a backend, simulate all APIs locally within the components as per 'All data simulated - no real APIs'.",
+    "Append data-testid attribute to all functional and core metric elements for testing requirements."
+  ]
+}
