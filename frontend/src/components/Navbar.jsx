@@ -69,6 +69,7 @@ export default function Navbar() {
         {/* CTA */}
         <motion.button
           data-testid="navbar-cta"
+          data-launch-demo="true"
           whileHover={{ scale: 1.04 }}
           onClick={() => document.getElementById('city-pulse')?.scrollIntoView({ behavior: 'smooth' })}
           style={{
