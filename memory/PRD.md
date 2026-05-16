@@ -8,17 +8,21 @@ Build the most visually stunning hackathon prototype for an AI-powered Smart Cit
 - **Backend**: FastAPI + MongoDB (minimal backend; all city data is simulated in-memory)
 - **Design System**: Electric cyan (#00D9FF) + Deep violet (#7B61FF) glassmorphism, Space Grotesk + Outfit fonts
 
-## What's Been Implemented (v1 - May 2026)
+## What's Been Implemented (v1 + v2 - May 2026)
 - ✅ Vite migration from CRA (Vite 8 with OXC, configured allowedHosts)
-- ✅ **Navbar**: Fixed glassmorphism, pulsing CITYNETRA logo, scroll darkening, gradient CTA
+- ✅ **Navbar**: Fixed glassmorphism, pulsing CITYNETRA logo, scroll darkening, gradient CTA, 6 nav links
 - ✅ **Hero Section**: 100vh animated, Mumbai skyline SVG (Sea Link + buildings), rain particles (120), GSAP floating particles (60), gradient headline, 3 floating stat widgets
 - ✅ **City Pulse**: React Leaflet dark map (CartoDB), 7 pulsing custom markers, live-updating metrics panel (useLiveMetrics hook), Dadar→BKC congestion corridor polyline
 - ✅ **Smart Commute Predictor**: Origin/destination dropdowns (20 locations), time picker, 1.8s animated loading state, AI insight box, route timeline, carbon savings
 - ✅ **Digital Twin Canvas**: HTML5 Canvas particle simulation, 120 particles on 6 road paths, congestion heat zones, rain overlay, layer toggle (Traffic/Flood/Crowd/Emergency Mode)
 - ✅ **Flood & Emergency Intelligence**: Leaflet map with flood polygons (5 zones), severity meter, safe route protocol (Magic Moment 2), emergency contacts
-- ✅ **Footer**: Grid layout, social icons, hover effects
+- ✅ **Community Pulse Feed**: Live scrolling 12-card feed, RAF auto-scroll+pauseOnHover, AnimatePresence slide-in on new cards, trust bars, upvote buttons, AI verified badges, SVG zone density rings, Submit Report modal
+- ✅ **Sustainability Dashboard**: 4 animated counter cards (framer-motion animate()), Recharts sparklines, punchline impact banner
+- ✅ **App Showcase**: 3 iPhone 15 Pro CSS mockups at -6°/0°/+6°, screen simulations (flood alert, live map, emergency mode), Framer Motion entrance
+- ✅ **Footer**: Grid layout, 4-column links, social icons
+- ✅ **AI Insights Bank**: 35 entries, all Mumbai-specific with landmark references and exact numbers
 - ✅ **Custom Cursor**: Cyan dot + ring with lag follow
-- ✅ **Data Layer**: useLiveMetrics hook (3s updates), useAlertFeed hook, predictCommute algorithm, AI Insights bank (22 entries), Mumbai Locations DB (20 locations)
+- ✅ **Data Layer**: useLiveMetrics hook (3s updates), useAlertFeed hook (8-12s new alerts), predictCommute algorithm, Mumbai Locations DB (20 locations)
 
 ## User Personas
 - Hackathon judges evaluating civic tech/AI solutions

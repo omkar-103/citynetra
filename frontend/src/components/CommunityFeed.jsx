@@ -176,7 +176,7 @@ function SubmitModal({ onClose }) {
   const handleSubmit = () => {
     if (!form.location) return;
     setSubmitted(true);
-    setTimeout(onClose, 1500);
+    setTimeout(onClose, 2500);
   };
 
   return (
